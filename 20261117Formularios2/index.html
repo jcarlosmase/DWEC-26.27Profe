@@ -69,6 +69,70 @@
         color: red;
         margin-bottom: 20px;
     }
+    .contenedor-tabla {
+      max-width: 1100px;
+      overflow-x: auto;
+    }
+
+    .contenedor-tabla table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .contenedor-tabla th,
+    .contenedor-tabla td {
+      padding: 15px 16px;
+      text-align: left;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .contenedor-tabla thead th {
+      background: #263b53;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      border-color: #52657a;
+    }
+
+    .contenedor-tabla tbody tr:nth-child(even) {
+      background: #f7f9fc;
+    }
+
+    .contenedor-tabla tbody tr:hover {
+      background: #edf3f8;
+    }
+
+    .contenedor-tabla tbody td {
+      color: #334155;
+    }
+
+    .contenedor-tabla td[colspan] {
+      padding: 28px 16px;
+      color: #64748b;
+      text-align: center;
+      font-style: normal;
+    }
+
+    @media (max-width: 600px) {
+      .contenedor-tabla {
+        padding: 18px 14px;
+      }
+
+      .contenedor-tabla table {
+        font-size: 13px;
+      }
+
+      .contenedor-tabla th,
+      .contenedor-tabla td {
+        padding: 11px 12px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -130,20 +194,24 @@
     </form>
   </main>
   <br />
-  <div class="contenedor">
+  <div class="contenedor contenedor-tabla">
     <table>
-      <tr>
-        <td style="border: 1px solid black;">DNI</td>
-        <td style="border: 1px solid black;">Nombre</td>
-        <td style="border: 1px solid black;">Apellidos</td>
-        <td style="border: 1px solid black;">Edad</td>
-        <td style="border: 1px solid black;">F. Nac</td>
-        <td style="border: 1px solid black;">Tipo</td>
-        <td style="border: 1px solid black;">Departamentos</td>
-      </tr>
-      <tr>
-        <td colspan="7" style="border: 1px solid black;">Sin datos todavía</td>
-      </tr>
+      <thead>
+        <tr>
+          <th>DNI</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Edad</th>
+          <th>F. Nac</th>
+          <th>Tipo</th>
+          <th>Departamentos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="7">Sin datos todavía</td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </body>
