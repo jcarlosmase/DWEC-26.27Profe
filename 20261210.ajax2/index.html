@@ -54,12 +54,21 @@
 
                     }
 
-                    // Mostramos el resultado
+                    // Preparamos el mensaje
+                    var mensaje;
+
                     if (encontrado) {
-                        document.getElementById("resultado").innerHTML = "ENTRA";
+                        mensaje = "ENTRA";
                     } else {
-                        document.getElementById("resultado").innerHTML = "NO ENTRA";
+                        mensaje = "NO ENTRA";
                     }
+
+                    // Esperamos 3 segundos antes de mostrar el resultado
+                    setTimeout(function() {
+
+                        document.getElementById("resultado").innerHTML = mensaje;
+
+                    }, 3000);
 
                 }
 
