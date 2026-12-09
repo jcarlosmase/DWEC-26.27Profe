@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo AJAX</title>
+</head>
+<body>
+
+    <h2>Comprobación de acceso</h2>
+
+    <label>Introduce tu nombre:</label>
+    <input type="text" id="nombre">
+
+    <button onclick="comprobarNombre()">
+        Enviar
+    </button>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        function comprobarNombre() {
+
+            // 1. Recogemos el nombre
+            let nombre = document.getElementById("nombre").value.trim();
+
+            // 2. Mostramos el GIF de espera
+            document.getElementById("resultado").innerHTML =
+                '<img src="https://cdnjs.cloudflare.com/ajax/libs/galleriffic/2.0.1/css/loader.gif">';
+
+            // 3. Creamos el objeto AJAX
+            let xhttp = new XMLHttpRequest();
+
+            // 4. Esperamos la respuesta
+            xhttp.onload = function() {
+
+                let lista = this.responseText;
+
+                let nombres = lista.split("\n");
+
+                let encontrado = false;
+
+                for (let i = 0; i < nombres.length; i++) {
+
+                    if (nombres[i].trim().toLowerCase() === nombre.toLowerCase()) {
+                        encontrado = true;
+                    }
+
+                }
+
+                // 5. Sustituimos el GIF por el resultado
+                if (encontrado) {
+                    document.getElementById("resultado").innerHTML = "ENTRA";
+                } else {
+                    document.getElementById("resultado").innerHTML = "NO ENTRA";
+                }
+
+            };
+
+            // 6. Solicitamos el fichero
+            xhttp.open("GET", "nombres.txt", true);
+
+            // 7. Enviamos la petición
+            xhttp.send();
+
+        }
+
+    </script>
+
+</body>
+</html>
