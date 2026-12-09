@@ -22,46 +22,53 @@
 
         function comprobarNombre() {
 
-            // 1. Recogemos el nombre
-            let nombre = document.getElementById("nombre").value.trim();
+            // Recogemos el nombre introducido
+            var nombre = document.getElementById("nombre").value.trim();
 
-            // 2. Mostramos el GIF de espera
+            // Mostramos el GIF de espera
             document.getElementById("resultado").innerHTML =
                 '<img src="https://cdnjs.cloudflare.com/ajax/libs/galleriffic/2.0.1/css/loader.gif">';
 
-            // 3. Creamos el objeto AJAX
-            let xhttp = new XMLHttpRequest();
+            // Creamos el objeto AJAX
+            var xhttp = new XMLHttpRequest();
 
-            // 4. Esperamos la respuesta
-            xhttp.onload = function() {
+            // Esperamos los cambios de estado de la petición
+            xhttp.onreadystatechange = function() {
 
-                let lista = this.responseText;
+                if (this.readyState == 4 && this.status == 200) {
 
-                let nombres = lista.split("\n");
+                    // Recogemos el contenido del fichero
+                    var lista = this.responseText;
 
-                let encontrado = false;
+                    // Separamos los nombres por líneas
+                    var nombres = lista.split("\n");
 
-                for (let i = 0; i < nombres.length; i++) {
+                    // Comprobamos si existe el nombre
+                    var encontrado = false;
 
-                    if (nombres[i].trim().toLowerCase() === nombre.toLowerCase()) {
-                        encontrado = true;
+                    for (var i = 0; i < nombres.length; i++) {
+
+                        if (nombres[i].trim().toLowerCase() == nombre.toLowerCase()) {
+                            encontrado = true;
+                        }
+
+                    }
+
+                    // Mostramos el resultado
+                    if (encontrado) {
+                        document.getElementById("resultado").innerHTML = "ENTRA";
+                    } else {
+                        document.getElementById("resultado").innerHTML = "NO ENTRA";
                     }
 
                 }
 
-                // 5. Sustituimos el GIF por el resultado
-                if (encontrado) {
-                    document.getElementById("resultado").innerHTML = "ENTRA";
-                } else {
-                    document.getElementById("resultado").innerHTML = "NO ENTRA";
-                }
-
             };
 
-            // 6. Solicitamos el fichero
+            // Abrimos la petición AJAX
             xhttp.open("GET", "nombres.txt", true);
 
-            // 7. Enviamos la petición
+            // Enviamos la petición
             xhttp.send();
 
         }
