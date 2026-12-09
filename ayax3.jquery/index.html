@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo AJAX con jQuery</title>
+
+    <!-- Incorporamos la biblioteca jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+<body>
+
+    <h2>Comprobación de acceso</h2>
+
+    <label>Introduce tu nombre:</label>
+    <input type="text" id="nombre">
+
+    <button onclick="comprobarNombre()">
+        Enviar
+    </button>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        function comprobarNombre() {
+
+            // Recogemos el nombre introducido
+            var nombre = $("#nombre").val().trim();
+
+            // Mostramos el GIF de espera
+            $("#resultado").html(
+                '<img src="https://cdnjs.cloudflare.com/ajax/libs/galleriffic/2.0.1/css/loader.gif">'
+            );
+
+            // Realizamos la petición AJAX con jQuery
+            $.ajax({
+
+                // Fichero al que realizamos la petición
+                url: "nombres.txt",
+
+                // Método HTTP utilizado
+                method: "GET",
+
+                // Tipo de información que esperamos recibir
+                dataType: "text",
+
+                // Esta función se ejecuta si la petición tiene éxito
+                success: function(lista) {
+
+                    // Separamos los nombres por líneas
+                    var nombres = lista.split("\n");
+
+                    // Comprobamos si existe el nombre
+                    var encontrado = false;
+
+                    for (var i = 0; i < nombres.length; i++) {
+
+                        if (nombres[i].trim().toLowerCase() == nombre.toLowerCase()) {
+                            encontrado = true;
+                        }
+
+                    }
+
+                    // Preparamos el mensaje
+                    var mensaje;
+
+                    if (encontrado) {
+                        mensaje = "ENTRA";
+                    } else {
+                        mensaje = "NO ENTRA";
+                    }
+
+                    // Esperamos 3 segundos antes de mostrar el resultado
+                    setTimeout(function() {
+
+                        $("#resultado").html(mensaje);
+
+                    }, 3000);
+
+                },
+
+                // Esta función se ejecuta si ocurre un error
+                error: function() {
+
+                    $("#resultado").html("Error al realizar la petición AJAX");
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
