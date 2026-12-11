@@ -14,6 +14,56 @@
 // 4. Fecha de nacimiento correcta en formado dd/mm/aaaa
 // 5. Que se haya marcado alguna opción en tipo de empleado y departamento
 
+class empleado{
+    constructor(DNI, nombre, apellidos, edad, fNac, cargo, departamentos){
+        this.DNI = DNI;
+        //.....
+    }
+    toString(){
+        return `<tr>
+                    <td>${this.DNI}</td>
+                    <td>Nombre</td>
+                    <td>Apellidos</td>
+                    <td>Edad</td>
+                    <td>F. Nac</td>
+                    <td>Tipo</td>
+                    <td>Departamentos</td>
+                </tr>`;
+    }
+}
+class empresa{
+    constructor(){
+        this.empleados = [];
+    }
+    addEmpleado(e){
+        this.empleados.push(e);
+    }
+    toString(){
+        
+        return `    <table>
+                    <thead>
+                        <tr>
+                        <th>DNI</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Edad</th>
+                        <th>F. Nac</th>
+                        <th>Tipo</th>
+                        <th>Departamentos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                        <td colspan="7">Sin datos todavía</td>
+                        </tr>
+                    </tbody>
+                    </table>`;
+    }
+}
+
+let miEmpresa = new empresa();
+let cajaContenedora = document.getElementById("contenedorTabla");
+
 //Recojo el formulario
 let form = document.forms[0];
 form.addEventListener("submit", (event)=>{
@@ -31,8 +81,19 @@ form.addEventListener("submit", (event)=>{
         hayErrores = true;
     }
     //envio el formulario
-    if(!hayErrores)
-        form.submit();
+    if(!hayErrores){
+        //Añado nuevo empleado
+        let e = new empleado(form.elements["dni"].value,
+                             form.elements["nombre"].value,
+                             ...
+        );
+
+        miEmpresa.addEmpleado(e);
+        cajaContenedora.innerHTML =  miEmpresa.toString();
+
+        //form.submit();
+    }
+
 });
 
 function compruebaDNI(DNI){
