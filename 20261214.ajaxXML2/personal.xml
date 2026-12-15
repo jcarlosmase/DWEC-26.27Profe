@@ -9,7 +9,7 @@
   <persona dni="20000001Y"><nombre>Juan Carlos</nombre><apellido1>López</apellido1><apellido2>Pérez</apellido2></persona>
   <persona dni="20000002F"><nombre>José</nombre><apellido1>Lopez</apellido1><apellido2>Pérez</apellido2></persona>
   <persona dni="20000003P"><nombre>Jose</nombre><apellido1>Lopez</apellido1><apellido2>Perez</apellido2></persona>
-  <persona dni="20000004D"><nombre>Jose Luis</nombre><apellido1>García</apellido2>Perez</persona>
+  <persona dni="20000004D"><nombre>Jose Luis</nombre><apellido1>García</apellido1><apellido2>Perez</apellido2></persona>
   <persona dni="20000005X"><nombre>María</nombre><apellido1>García</apellido1><apellido2>Perez</apellido2></persona>
   <persona dni="20000006B"><nombre>Maria</nombre><apellido1>Garcia</apellido1><apellido2>López</apellido2></persona>
   <persona dni="20000007N"><nombre>María José</nombre><apellido1>Garcia</apellido1><apellido2>López</apellido2></persona>
