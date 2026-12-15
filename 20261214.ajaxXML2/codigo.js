@@ -11,6 +11,16 @@ centrada.addEventListener("keyup", ()=>{
   xhttp.send();
 });
 
+selecM.addEventListener("dblclick", ()=>{
+
+  let seleccionado = selecM.selectedOptions[0];
+
+  if (seleccionado) {
+    centrada.value = seleccionado.value;
+    selecM.style.display = "none";
+  }
+});
+
 function buscar(xml) {
   //alert("buscar y mostrar en el select");
   var datosXML  = xml.responseXML;
@@ -19,22 +29,23 @@ function buscar(xml) {
   selecM.options.length = 0;
   for(let i=0;i<personal.length;i++){
     //busco por dni, nombre, apellidos
-    if(personal[i].getAttribute("dni").trim().toLowerCase().includes(centrada.value.trim().toLocaleLowerCase())
-      || personal[i].querySelector("nombre").textContent.trim().includes(centrada.value.trim().toLocaleLowerCase())
-      || personal[i].querySelector("apellido1").textContent.trim().includes(centrada.value.trim().toLocaleLowerCase())
-      || personal[i].querySelector("apellido2").textContent.trim().includes(centrada.value.trim().toLocaleLowerCase()))
+    if(personal[i].getAttribute("dni").trim().toLowerCase().includes(centrada.value.trim().toLowerCase())
+      || personal[i].querySelector("nombre").textContent.trim().toLowerCase().includes(centrada.value.trim().toLowerCase())
+      || personal[i].querySelector("apellido1").textContent.trim().toLowerCase().includes(centrada.value.trim().toLowerCase())
+      || personal[i].querySelector("apellido2").textContent.trim().toLowerCase().includes(centrada.value.trim().toLowerCase())){
       
-      var linea = personal[i].querySelector("nombre").textContent.trim() + " "
-                + personal[i].querySelector("apellido1").textContent.trim() + " "
-                + personal[i].querySelector("apellido2").textContent.trim() + " "
-                + "(" + personal[i].getAttribute("dni").trim() + ")";
+        var linea = personal[i].querySelector("nombre").textContent.trim() + " "
+                  + personal[i].querySelector("apellido1").textContent.trim() + " "
+                  + personal[i].querySelector("apellido2").textContent.trim() + " "
+                  + "(" + personal[i].getAttribute("dni").trim() + ")";
 
-      var opcion = document.createElement("option");
-      opcion.value = linea;
-      opcion.textContent = linea;
-      opcion.selected = false;
+        var opcion = document.createElement("option");
+        opcion.value = linea;
+        opcion.textContent = linea;
+        opcion.selected = false;
 
-      selecM.appendChild(opcion);
-      selecM.style.display = "block";
+        selecM.appendChild(opcion);
+        selecM.style.display = "block";
+      }
   }
 }
