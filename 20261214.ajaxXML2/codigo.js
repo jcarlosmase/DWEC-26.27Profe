@@ -6,7 +6,7 @@ centrada.addEventListener("keyup", ()=>{
         buscar(this);
     }
   };
-  xhttp.open("GET", "personal.xml", true);
+  xhttp.open("GET", "./personal.xml", true);
   xhttp.send();
 });
 
