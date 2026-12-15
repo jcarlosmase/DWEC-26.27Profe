@@ -1,5 +1,5 @@
-var boton = document.getElementById("entrada");
-boton.addEventListener("keyup", ()=>{
+var centrada = document.getElementById("entrada");
+centrada.addEventListener("keyup", ()=>{
   var xhttp = new XMLHttpRequest();
   xhttp.onreadystatechange = function() {
     if (this.readyState == 4 && this.status == 200) {
@@ -11,5 +11,10 @@ boton.addEventListener("keyup", ()=>{
 });
 
 function buscar(xml) {
-  alert("buscar y mostrar en el select");
+  //alert("buscar y mostrar en el select");
+  var datosXML  = xml.responseXML;
+  var personal = datosXML.getElementsByTagName("persona");
+  for(let i=0;i<personal.length;i++){
+    console.log(personal[i].getAttribute("dni"));
+  }
 }
