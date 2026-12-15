@@ -1,4 +1,5 @@
 var centrada = document.getElementById("entrada");
+var selecM = document.getElementById("lista");
 centrada.addEventListener("keyup", ()=>{
   var xhttp = new XMLHttpRequest();
   xhttp.onreadystatechange = function() {
@@ -14,7 +15,26 @@ function buscar(xml) {
   //alert("buscar y mostrar en el select");
   var datosXML  = xml.responseXML;
   var personal = datosXML.querySelectorAll("persona");
+  //limpio el selec
+  selecM.options.length = 0;
   for(let i=0;i<personal.length;i++){
-    console.log(personal[i].getAttribute("dni"));
+    //busco por dni, nombre, apellidos
+    if(personal[i].getAttribute("dni").trim().toLowerCase().includes(centrada.value.trim().toLocaleLowerCase())
+      || personal[i].querySelector("nombre").textContent.trim().includes(centrada.value.trim().toLocaleLowerCase())
+      || personal[i].querySelector("apellido1").textContent.trim().includes(centrada.value.trim().toLocaleLowerCase())
+      || personal[i].querySelector("apellido2").textContent.trim().includes(centrada.value.trim().toLocaleLowerCase()))
+      
+      var linea = personal[i].querySelector("nombre").textContent.trim() + " "
+                + personal[i].querySelector("apellido1").textContent.trim() + " "
+                + personal[i].querySelector("apellido2").textContent.trim() + " "
+                + "(" + personal[i].getAttribute("dni").trim() + ")";
+
+      var opcion = document.createElement("option");
+      opcion.value = linea;
+      opcion.textContent = linea;
+      opcion.selected = false;
+
+      selecM.appendChild(opcion);
+      selecM.style.display = "block";
   }
 }
