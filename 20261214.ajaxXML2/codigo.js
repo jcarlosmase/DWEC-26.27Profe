@@ -13,7 +13,7 @@ centrada.addEventListener("keyup", ()=>{
 function buscar(xml) {
   //alert("buscar y mostrar en el select");
   var datosXML  = xml.responseXML;
-  var personal = datosXML.getElementsByTagName("persona");
+  var personal = datosXML.querySelectorAll("persona");
   for(let i=0;i<personal.length;i++){
     console.log(personal[i].getAttribute("dni"));
   }
