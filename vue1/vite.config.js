@@ -6,6 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/DWEC-26.27Profe/vue1/',
   plugins: [
     vue(),
     vueDevTools(),
